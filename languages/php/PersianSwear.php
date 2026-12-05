@@ -5,8 +5,12 @@ class PersianSwear
 
 	public function __construct()
 	{
-		if (file_exists("data.json")) {
-			$data = file_get_contents('data.json');
+		$dataset = 'data.json';
+		if (!file_exists($dataset)) {
+			$dataset = dirname(__FILE__) . '/../../data.json';
+		}
+		if (file_exists($dataset)) {
+			$data = file_get_contents($dataset);
 			$data_encoded = json_decode($data, true);
 			$this->words = array_flip($data_encoded['word']);
 		} else {

@@ -2,15 +2,6 @@
 
 Persian (Farsi) Swear Words + ‍`.json` Datasets
 
-- Functions Availabe:
-	- [Java](#java)
-    - [Go](#go)
-	- [PHP](#php)
-	- [Python](#python)
-	- [JavaScript](#javascript)
-	- [TypeScript](#typescript)
-	- [C#](#csharp)
-	- [Swift](#swift)
 - Contribute: Fork and Push Requests :)
 - DOI : `10.34740/kaggle/dsv/2094967`
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): Guidelines for contributing to the repository.
@@ -25,9 +16,13 @@ Persian (Farsi) Swear Words + ‍`.json` Datasets
 
 این دیتاست شامل کلماتی است که ممکن است در برخی موارد نیاز به فیلترینگ داشته باشند. کاربران برای استفاده‌های خاص باید دیتاست را متناسب با نیازهای خود شخصی‌سازی کنند. تشویق می‌شود علاقه‌مندان در تکمیل این دیتاست مشارکت کنند و برای پروژه‌های خود از آن استفاده نمایند تا متون پاک و مناسبی داشته باشند. به جای ارسال PRهای کوچک، مشارکت‌های ارزشمندتری انجام دهید. همچنین، امکان اضافه کردن class یا function به زبان‌های برنامه‌نویسی مختلف با استفاده از این دیتاست وجود دارد.
 
-در حال حاضر توابع مربوط به زبان های زیر موجود است:
-
 </div>
+
+### Repository structure | ساختار مخزن
+
+- [data.json](data.json) و [data.txt](data.txt) فایل‌های دیتاست در ریشهٔ مخزن هستند.
+- [languages/](languages/) پیاده‌سازی‌ها را به تفکیک زبان نگه می‌دارد. [نوت‌بوک پایتون](languages/python/PersianSwear.ipynb) هم کنار پیاده‌سازی پایتون است.
+- [tests/](tests/) شامل تست‌های پایتون است. تست‌های C# و TypeScript کنار پروژه‌های همان زبان قرار دارند.
 
 - [Java](#java)
 - [Go](#go)
@@ -63,7 +58,9 @@ npm i persian-swear-words
 
 #### java
 
-Code link: [ 🔗 Class ](PersianSwear.java)
+Code link: [ 🔗 Class ](languages/java/PersianSwear.java)
+
+Compile the class with your caller and run it from the repository root or from the Java directory. If you copy the class into another project, place data.txt in the working directory.
 
 ```java
 var persianSwear = new PersianSwear();
@@ -90,18 +87,20 @@ persianSwear.filterWords("تو هیز هستی", "&"); // تو & هستی
 ```
 #### go
 
-Code link: [ 🔗 Function ](PersianSwear.go)
+Code link: [ 🔗 Function ](languages/go/PersianSwear.go)
+
+Use the file alongside your caller in package main. Run from the repository root or from the Go directory. If you copy the file into another project, place data.txt in the working directory.
 
 ```go
 persianswear := NewPersianSwear()
 
 // add word(s) to DataSet
 persianswear.AddWord("word")
-persianswear.AddWords([]string{"word1", "word2"})
+persianswear.AddWords("word1", "word2")
 
 // remove word(s) from DataSet
 persianswear.RemoveWord("word")
-persianswear.RemoveWords([]string{"word1", "word2"})
+persianswear.RemoveWords("word1", "word2")
 
 // check single word
 persianswear.IsBad("الا.غ ") // true
@@ -112,16 +111,18 @@ persianswear.HasSwear("تو هیز هستی")     // true
 persianswear.HasSwear("تو دوست من هستی") // false
 
 // replace bad words in text
-persianswear.FilterWords("تو هیز هستی")      // تو * هستی
+persianswear.FilterWordsWithDefaultSymbol("تو هیز هستی") // تو * هستی
 persianswear.FilterWords("تو هیز هستی", "&") // تو & هستی
 ```
 
 #### php
 
-Code link: [ 🔗 Class ](PersianSwear.php)
+Code link: [ 🔗 Class ](languages/php/PersianSwear.php)
+
+The example assumes your script is in the repository root. For a Composer installation, the class file is at vendor/amirshnll/persian-swear-words/languages/php/PersianSwear.php.
 
 ```php
-require('PersianSwear.php');
+require dirname(__FILE__) . '/languages/php/PersianSwear.php';
 $persianswear = new PersianSwear();
 
 // is bad
@@ -185,9 +186,13 @@ echo $persianswear->tostring(); // show all swear words
 
 #### python
 
-Code link: [ 🔗 Class ](PersianSwear.py)
+Code link: [ 🔗 Class ](languages/python/PersianSwear.py)
+
+From the repository root:
 
 ```python
+from languages.python.PersianSwear import PersianSwear
+
 persianswear = PersianSwear()
 
 print(persianswear.is_bad('خر',ignoreOT=False )) # True
@@ -229,10 +234,10 @@ print(persianswear.tostring()) # show all swear words
 
 #### javaScript
 
-Code link: [ 🔗 Function ](PersianSwear.js)
+Code link: [ 🔗 Function ](languages/javascript/PersianSwear.js)
 
 ```javaScript
-import PersianSwear from './PersianSwear.js';
+import PersianSwear from 'persian-swear-words';
 
 const text1 = 'تو دوست من هستی';
 console.log(PersianSwear.hasSwear(text1)); // Output: false
@@ -242,7 +247,7 @@ console.log(PersianSwear.hasSwear(text2)); // Output: true
 
 const text3 = 'تو هیز هستی';
 const filteredText = PersianSwear.filterWords(text3);
-console.log(filteredText); // Output: تو * هستی
+console.log(filteredText); // Output: تو *** هستی
 
 const word = 'خر';
 console.log(PersianSwear.isBad(word)); // Output: true
@@ -252,7 +257,7 @@ console.log(PersianSwear.isBad(word)); // Output: true
 
 #### typeScript
 
-Code link: [ 🔗 Function ](/PersianSwear-TypeScript/dist/)
+Code links: [Source](languages/typescript/src/) and [distribution](languages/typescript/dist/). The example is a [test file](languages/typescript/test/swear.test.ts).
 
 ```typeScript
 import { test, expect } from "@jest/globals";
@@ -270,10 +275,10 @@ test("test check text no has bad word", () => {
   expect(PersianSwear.hasSwear("سلام عزیزم")).toBe(false);
 });
 test("test check text has bad word", () => {
-  expect(PersianSwear.hasSwear("سلام کصافت")).toBe(true);
+  expect(PersianSwear.hasSwear("سلام کثافت")).toBe(true);
 });
 test("test check text has bad word and replace with symbol", () => {
-  expect(PersianSwear.filterWords("سلام کصافت خوبی", "*")).toBe("سلام * خوبی");
+  expect(PersianSwear.filterWords("سلام کثافت خوبی", "*")).toBe("سلام * خوبی");
 });
 ```
 
@@ -281,7 +286,7 @@ test("test check text has bad word and replace with symbol", () => {
 
 #### csharp
 
-Code link: [ 🔗 Helper ](PersianSwear-CSharp)
+Code links: [Project](languages/csharp/) and [examples](languages/csharp/EXAMPLE.md).
 
 ### Create Filter
 
@@ -309,9 +314,9 @@ This Method Will not change any data from string except the bad words.
 
 <br /><br />
 
-#### wwift
+#### swift
 
-Code link: [ 🔗 Classes and Protocol ](PersianSwear.swift)
+Code link: [ 🔗 Classes and Protocol ](languages/swift/PersianSwear.swift)
 
 <div dir='rtl'>
 کلاس اصلی <code>PersianSwear</code> هست، که متدها داخل آن پیاده‌سازی شده است:
@@ -375,6 +380,17 @@ PersianSwear.shared.loadWords(using: loader) { result in
 </div>
 
 <br /><br />
+
+### Tests | تست‌ها
+
+Run these commands from the repository root.
+
+```sh
+python3 -m unittest discover
+npm --prefix languages/typescript ci
+npm --prefix languages/typescript test
+dotnet test languages/csharp/PersianSwear.sln
+```
 
 ### Related Link |‌ لینک‌های مرتبط با پروژه
 

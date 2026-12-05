@@ -10,9 +10,9 @@
         <PackageReference Include="FuzzySharp" Version="2.0.2" />
     </ItemGroup>
     <Target Name="CopyCustomContent" AfterTargets="AfterBuild">
-        <Copy SourceFiles="../../data.json" DestinationFolder="$(OutDir)" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)/../../../data.json" DestinationFolder="$(OutDir)" />
     </Target>
     <Target Name="CopyCustomContentOnPublish" AfterTargets="Publish">
-        <Copy SourceFiles="../../data.json" DestinationFolder="$(PublishDir)/config" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)/../../../data.json" DestinationFolder="$(PublishDir)/config" />
     </Target>
 </Project>

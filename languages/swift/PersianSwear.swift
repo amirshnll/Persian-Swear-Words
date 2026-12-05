@@ -1,7 +1,7 @@
 import Foundation
 
 final class PersianSwear {
-    private typealias Words = Set<String>
+    typealias Words = Set<String>
     
     static let shared = PersianSwear(words: [])
     
@@ -73,7 +73,12 @@ final class PersianSwear {
         
         words.forEach { word in
             if isBadWord(word) {
-                mutableText.replaceOccurrences(of: word, with: replacementText)
+                mutableText.replaceOccurrences(
+                    of: word,
+                    with: replacementText,
+                    options: [],
+                    range: NSRange(location: 0, length: mutableText.length)
+                )
             }
         }
         

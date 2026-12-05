@@ -19,6 +19,6 @@
     </ItemGroup>
 
     <Target Name="CopyCustomContent" AfterTargets="AfterBuild">
-        <Copy SourceFiles="../../data.json" DestinationFolder="$(OutDir)" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)/../../../data.json" DestinationFolder="$(OutDir)" />
     </Target>
 </Project>

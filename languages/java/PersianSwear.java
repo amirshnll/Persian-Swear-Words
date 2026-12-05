@@ -1,6 +1,9 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -11,8 +14,12 @@ public class PersianSwear {
   private final List<String> swearWords = new ArrayList<>();
 
   public PersianSwear() {
+    Path dataset = Paths.get("data.txt");
+    if (Files.notExists(dataset)) {
+      dataset = Paths.get("..", "..", "data.txt");
+    }
     try (
-      BufferedReader reader = new BufferedReader(new FileReader("data.txt"))
+      BufferedReader reader = new BufferedReader(new FileReader(dataset.toFile()))
     ) {
       String line;
       while ((line = reader.readLine()) != null) {

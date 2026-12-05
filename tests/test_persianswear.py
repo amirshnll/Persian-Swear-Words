@@ -7,9 +7,8 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from PersianSwear import PersianSwear
+from languages.python.PersianSwear import PersianSwear
 
 
 class TestFilterWords(unittest.TestCase):

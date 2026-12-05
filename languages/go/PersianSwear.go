@@ -14,6 +14,9 @@ type PersianSwear struct {
 func NewPersianSwear() *PersianSwear {
 	ps := &PersianSwear{}
 	file, err := os.Open("data.txt")
+	if os.IsNotExist(err) {
+		file, err = os.Open("../../data.txt")
+	}
 	if err != nil {
 		panic(err)
 	}

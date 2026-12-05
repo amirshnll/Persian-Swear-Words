@@ -1,3 +1,11 @@
 /vendor/
 **/node_modules/*
 *.pyc
+/.vs/
+.idea/
+__pycache__/
+.ipynb_checkpoints/
+/languages/csharp/**/bin/
+/languages/csharp/**/obj/
+/languages/csharp/**/TestResults/
+/languages/java/*.class

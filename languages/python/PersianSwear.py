@@ -1,10 +1,14 @@
 import json
+from pathlib import Path
 from string import punctuation
 
 
 class PersianSwear:
     def __init__(self):
-        with open("data.json") as file:
+        dataset = Path("data.json")
+        if not dataset.exists():
+            dataset = Path(__file__).resolve().parents[2] / "data.json"
+        with dataset.open(encoding="utf-8") as file:
             self.data = json.load(file)
         all_words = self.data["word"]
         self.swear_words = set(w for w in all_words if " " not in w)

@@ -2,7 +2,8 @@
   "name": "persian-swear-words",
   "version": "3.0.0",
   "description": "A comprehensive list of Persian swear words and phrases, provided in JSON format with a JavaScript helper function for easy integration.",
-  "main": "PersianSwear.js",
+  "type": "module",
+  "main": "languages/javascript/PersianSwear.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -26,7 +27,7 @@
   },
   "homepage": "https://github.com/amirshnll/Persian-Swear-Words#readme",
   "files": [
-    "PersianSwear.js",
+    "languages/javascript/PersianSwear.js",
     "data.json",
     "data.txt"
   ]

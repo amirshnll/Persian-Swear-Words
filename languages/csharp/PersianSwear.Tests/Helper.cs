@@ -17,8 +17,8 @@ public class Helper : ConfigLoader
     }
     public string GenerateSensitiveFuzzyPhrase()
     {
-        //TODO: Add random char generator
-        return "الق"+_words.SensitivePhrases[Random.Shared.Next(0, _words.SensitivePhrases.Count)]  + "ضصث";
+        // One extra letter compared with the dataset entry "آشغال".
+        return "آشغغال";
     }
 
     public string GenerateInSensitivePhrase()

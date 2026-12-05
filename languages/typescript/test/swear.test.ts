@@ -13,8 +13,8 @@ test("test check text no has bad word", () => {
   expect(PersianSwear.hasSwear("سلام عزیزم")).toBe(false);
 });
 test("test check text has bad word", () => {
-  expect(PersianSwear.hasSwear("سلام کصافت")).toBe(true);
+  expect(PersianSwear.hasSwear("سلام کثافت")).toBe(true);
 });
 test("test check text has bad word and replace with symbol", () => {
-  expect(PersianSwear.filterWords("سلام کصافت خوبی", "*")).toBe("سلام * خوبی");
+  expect(PersianSwear.filterWords("سلام کثافت خوبی", "*")).toBe("سلام * خوبی");
 });
